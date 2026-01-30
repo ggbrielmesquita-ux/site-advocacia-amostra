@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocacia Barcelos | Criminalista de Elite</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: rgba(20, 20, 20, 0.7); /* Levemente mais escuro para leitura */
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --gold-text: #F4C430;
+            --white: #ffffff;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --neon-glow: 0 0 20px rgba(191, 149, 63, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(191, 149, 63, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(63, 81, 191, 0.05), transparent 25%);
+        }
+
+        /* --- Tipografia --- */
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: var(--glass-border);
+            padding: 15px 0;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            filter: drop-shadow(0 0 5px rgba(191, 149, 63, 0.5));
+        }
+
+        .nav-menu a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold-text);
+            text-shadow: 0 0 10px rgba(191, 149, 63, 0.5);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.4), var(--bg-dark)), url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* --- Botões --- */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            box-shadow: 0 0 20px rgba(191, 149, 63, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(191, 149, 63, 0.7);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--gold-text);
+        }
+
+        /* --- Nova Seção: Destaques (Highlights) --- */
+        .highlights-section {
+            padding: 50px 0;
+            margin-top: -50px; /* Sobreposição leve */
+            position: relative;
+            z-index: 10;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .highlight-card {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-text);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold-text);
+        }
+
+        .highlight-card h4 {
+            color: var(--white);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .highlight-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* --- Seção de Serviços --- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--gold-text);
+            padding-bottom: 10px;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+            transform-origin: left;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--gold-text); /* Título em dourado para destaque */
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            font-size: 1.4rem;
+            background: none;
+            -webkit-text-fill-color: var(--gold-text);
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            list-style: none;
+            color: #ccc;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .card ul li::before {
+            content: '\f00c'; /* FontAwesome Check */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--gold-text);
+            font-size: 0.8rem;
+            margin-top: 3px;
+        }
+
+        /* --- Sobre --- */
+        .about-section {
+            background: linear-gradient(to right, #0a0a0a, #111);
+            position: relative;
+        }
+
+        .about-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid #333;
+            box-shadow: -20px 20px 0 rgba(191, 149, 63, 0.1);
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-item h4 {
+            color: var(--gold-text);
+            font-size: 1.2rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #000;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold-text);
+            transform: scale(1.2);
+        }
+
+        /* --- WhatsApp Float --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animation Helper */
+        .hidden { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .about-wrapper { flex-direction: column; }
+            .nav-menu { display: none; }
+            .btn { width: 100%; justify-content: center; }
+            .highlights-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="https://advocaciabarcelos.com/wp-content/uploads/2026/01/ext-custom-logo-1768398125074.webp" alt="Barcelos Logo">
+            </a>
+            <nav class="nav-menu">
+                <a href="#inicio">Início</a>
+                <a href="#atuacao">Áreas de Atuação</a>
+                <a href="#autoridade">O Advogado</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="gold-text">Advogado Criminal 24 Horas</h1>
+            <p>Atendimento especializado em toda GRANDE VITÓRIA – Vila Velha, Vitória, Serra, Cariacica, Guarapari e Viana.</p>
+            
+            <div class="btn-group">
+                <a href="tel:27997938984" class="btn btn-gold">
+                    <i class="fas fa-phone-alt"></i> Urgência? Ligue Agora
+                </a>
+                <a href="https://wa.me/5527997938984" class="btn btn-glass">
+                    <i class="fab fa-whatsapp"></i> Fale no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="highlights-section">
+        <div class="highlights-grid">
+            <div class="highlight-card hidden">
+                <i class="fab fa-whatsapp highlight-icon"></i>
+                <h4>Atendimento Urgente via WhatsApp</h4>
+                <p>Oferecemos orientação técnica e respostas rápidas 24 HORAS por WhatsApp, garantindo a sua segurança e discrição desde o primeiro contato.</p>
+            </div>
+            
+            <div class="highlight-card hidden">
+                <i class="fas fa-file-contract highlight-icon"></i>
+                <h4>Acompanhamento Processual Completo</h4>
+                <p>Cuidamos de todo o processo criminal, desde a fase inicial até o desfecho, com uma abordagem humanizada e sigilosa.</p>
+            </div>
+
+            <div class="highlight-card hidden">
+                <i class="fas fa-handcuffs highlight-icon"></i>
+                <h4>Suporte em Prisões e Delegacias</h4>
+                <p>Prestamos assistência imediata em casos de prisão e situações em delegacias, assegurando defesa técnica eficaz e proteção dos direitos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="atuacao" class="section">
+        <h2 class="section-title hidden">Áreas de <span>Atuação</span></h2>
+        
+        <div class="grid-services">
+            <div class="card hidden">
+                <h3><i class="fas fa-user-shield"></i> Atendimento Imediato</h3>
+                <ul>
+                    <li>Acompanhamento do cliente em delegacia de polícia</li>
+                    <li>Defesa em inquérito policial</li>
+                    <li>Atuação em audiência de custódia</li>
+                    <li>Atuação em medidas cautelares diversas da prisão</li>
+                </ul>
+            </div>
+
+            <div class="card hidden">
+                <h3><i class="fas fa-gavel"></i> Processos e Execução Penal</h3>
+                <ul>
+                    <li>Defesa em ações penais</li>
+                    <li>Atuação em processos criminais em geral</li>
+                    <li>Acompanhamento e defesa em execução penal</li>
+                    <li>Pedido de progressão de regime</li>
+                    <li>Pedido de remição de pena</li>
+                    <li>Pedido de saída temporária</li>
+                    <li>Atuação em incidentes da execução penal</li>
+                    <li>Acompanhamento do cumprimento de pena</li>
+                </ul>
+            </div>
+
+            <div class="card hidden">
+                <h3><i class="fas fa-balance-scale"></i> Recursal e Tribunal do Júri</h3>
+                <ul>
+                    <li>Interposição de apelação criminal</li>
+                    <li>Interposição de recurso em sentido estrito</li>
+                    <li>Interposição de embargos de declaração</li>
+                    <li>Interposição de agravos em execução penal</li>
+                    <li>Interposição de revisão criminal</li>
+                    <li>Sustentação oral em Tribunais</li>
+                    <li>Atuação em Tribunais de Justiça e Superiores</li>
+                    <li>Defesa na fase de instrução</li>
+                    <li>Atuação em sessões de julgamento pelo Tribunal do Júri</li>
+                    <li>Elaboração de teses defensivas e estratégia de plenário</li>
+                    <li>Sustentação oral em plenário</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="autoridade" class="section about-section">
+        <div class="about-wrapper">
+            <div class="about-image hidden">
+                <img src="https://advocaciabarcelos.com/wp-content/uploads/2026/01/Gemini_Generated_Image_jkv77jkv77jkv77j-1.png" alt="Dr. Andrey Barcelos">
+            </div>
+            <div class="about-content hidden">
+                <h3 class="gold-text">Dr. Andrey Barcelos</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">OAB 42.969 – ES</p>
+                <p style="color: #ccc; line-height: 1.8;">
+                    Não entregue sua liberdade ao acaso. Com especialização em Direito Penal e Processual Penal, ofereço uma defesa técnica, agressiva nos tribunais e humana no atendimento. Entendemos que por trás de cada processo existe uma vida e uma família.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4><i class="fas fa-graduation-cap"></i> Especialista</h4>
+                        <p style="font-size: 0.9rem">Pós-Graduado em Penal e Processo Penal (UVV)</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4><i class="fas fa-shield-alt"></i> Combativo</h4>
+                        <p style="font-size: 0.9rem">Foco total em Prática Criminal e Tribunal do Júri</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <img src="https://advocaciabarcelos.com/wp-content/uploads/2026/01/ext-custom-logo-1768398125074.webp" alt="Logo" style="height: 60px; margin-bottom: 20px;">
+            <p style="color: #666; margin-bottom: 20px;">Advocacia Criminal Especializada | Vila Velha - ES</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <br>
+            <p style="font-size: 0.8rem; color: #444;">© 2026 Advocacia Barcelos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5527997938984" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
